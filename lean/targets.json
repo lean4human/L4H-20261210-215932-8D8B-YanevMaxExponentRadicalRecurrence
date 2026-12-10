@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-215932-8D8B-YanevMaxExponentRadicalRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that $a(1)=0$ and that the maximum prime exponent satisfies\n\n$$\na(n)=a\\!\\left(\\frac{n}{\\operatorname{rad}(n)}\\right)+1 \\qquad (n>1).\n$$\n\nShow that the base value and recurrence uniquely determine the sequence on the positive integers. More precisely, if a function $b$ from the positive integers to the nonnegative integers satisfies $b(1)=0$ and the same recurrence, then $b(n)=a(n)$ for every positive integer $n$.",
+          "title": "Yanev’s recurrence for the maximum prime exponent",
+          "value": "Removing one copy of each prime divisor lowers the largest exponent by one. This gives a recurrence that determines the maximum prime exponent at every positive integer from the base value at one."
+        },
+        "zh": {
+          "statement": "证明 $a(1)=0$，且最大素因子指数满足下列递推式。\n\n$$\na(n)=a\\!\\left(\\frac{n}{\\operatorname{rad}(n)}\\right)+1 \\qquad (n>1).\n$$\n\n证明初值与递推式唯一确定正整数上的数列。具体地，若从正整数到非负整数的函数 $b$ 满足 $b(1)=0$ 及同一递推式，则对每个正整数 $n$ 都有 $b(n)=a(n)$。",
+          "title": "Yanev 的最大素因子指数递推式",
+          "value": "每种素因子各除去一个后，最大素因子指数恰好减少一。由此得到的递推式从一处的初值确定每个正整数的最大素因子指数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Velin Yanev"
+        ],
+        "locator": "OEIS A051903, FORMULA (%F), the conjecture posted September 2, 2017, including the sentence on determination from the base value.",
+        "path": "README.md",
+        "prior_credit": "Labos Elemer authored the sequence entry in 1999. Velin Yanev proposed the recurrence and the determination claim on September 2, 2017. David J. Seal proved the recurrence and explained how it determines the sequence in a FORMULA comment dated September 18, 2017. Trureturing formalized both claims in Blueprint Theorem 1.2.",
+        "revision": "8add8602afc267b35202ab4f7eecf5f1322c2fe3",
+        "sha256": "724d3658eec9317cbd299e660c2e1f84dabcc21053485dbc9fc2173afae4a0b4"
+      },
+      "state": "preparing",
+      "target_digest": "d9e23cd4f66e67575f561044b029c9db1b805a4079441f2076e5dcd1096a5b4e"
+    }
+  }
 }
