@@ -24,6 +24,30 @@
           "value": "对每个大于一的整数，每种素因子各除去一个后，素因数分解中的最大指数恰好减少一。该递推式从一处的初值确定正整数上的整条数列。"
         }
       },
+      "review": {
+        "boundary_cases": "At one the prime divisor set is empty, giving maximum zero and radical one. The quotient stays positive at every recurrence index and equals one for squarefree inputs. The recurrence domain begins at two.",
+        "correspondence": {
+          "conclusion": "The maximum prime exponent has the stated base value and recurrence, and every comparison sequence satisfying them agrees with it at every positive index.",
+          "correspondence": "The Lean finite supremum computes the largest exponent, the finite product computes the radical, and exact natural division computes the A003557 quotient. The three conjuncts express the base, recurrence, and uniqueness in the source order.",
+          "definitions": "The entry name specifies the largest prime exponent. The linked A003557 definition divides the index by its greatest squarefree divisor, the product of the distinct prime divisors.",
+          "hypotheses": "The sequence has positive indices. The recurrence applies above one, and a comparison sequence must have the zero base value and satisfy that same recurrence at every index above one.",
+          "reviewer": "site-review-JpsJiIiqbHYeoaIbDF7M2dmaalfmfP_zfBiHdACMFMs",
+          "scope": "The target covers Yanev’s entire paired claim in the Formula section. Seal’s proof covers the same claim. Ordowski’s later congruence questions occur separately in Comments and have their own authorship.",
+          "source_statement": "The signed September 2, 2017 Formula entry gives the radical-quotient recurrence and says it determines the sequence with the zero base value at one."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite sets, natural factorization, and arithmetic. The source depends on A003557 for the quotient definition. Seal and the fixed Trureturing declaration document solutions.",
+        "domains": "Indices are positive integers in the source and natural numbers with positivity enforced where used in Lean. The comparison sequence takes natural values and can be extended arbitrarily to index zero.",
+        "evidence": {
+          "audit_sha256": "d1e36f357e01896806161cca7940705fd177cd1455216efdd9ce54cb76845cf5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f34e0bc7cd6276193fb32984a762ea7560be0eb31d2a16d1d5d716a630542303"
+        },
+        "nonvacuity": "The first two conjuncts supply the maximum prime exponent itself as a comparison sequence. The recurrence has genuine inputs such as four, whose radical quotient is two.",
+        "preparer": "site-publication-8835085f766e22cedbb9a370bb774b5cbb33f0af",
+        "reviewer": "site-review-JpsJiIiqbHYeoaIbDF7M2dmaalfmfP_zfBiHdACMFMs",
+        "source_sha256": "fb52698ec28bf64631a08c31c3342a5206ed4e3ae4cd50ed62e71908facfbf4e",
+        "target_digest": "d9e23cd4f66e67575f561044b029c9db1b805a4079441f2076e5dcd1096a5b4e"
+      },
       "source": {
         "authors": [
           "Velin Yanev"
@@ -34,7 +58,7 @@
         "revision": "8835085f766e22cedbb9a370bb774b5cbb33f0af",
         "sha256": "fb52698ec28bf64631a08c31c3342a5206ed4e3ae4cd50ed62e71908facfbf4e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d9e23cd4f66e67575f561044b029c9db1b805a4079441f2076e5dcd1096a5b4e"
     }
   }

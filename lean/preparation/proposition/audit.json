@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At one the prime divisor set is empty and its natural-valued supremum is zero, matching the initial value.",
+      "clause": "maximum-exponent",
+      "conclusion": "The function in the target evaluates to the largest prime exponent specified by A051903 and to zero when the divisor set is empty.",
+      "definitions": "The finite supremum of the factorization function evaluated on the prime divisor set computes the maximum exponent from the OEIS entry name.",
+      "dependencies": "Mathlib supplies the natural number prime factor set, the associated factorization exponents, and the finite supremum.",
+      "hypotheses": "The definition is used on positive integers, and the supremum ranges over distinct primes that actually divide the index.",
+      "nonvacuity": "For a prime power of positive exponent the prime divisor set is a singleton, so the supremum evaluates to that exponent.",
+      "quantifiers": "Each positive integer supplies a finite set of prime divisors, with a natural exponent attached to each prime in that set.",
+      "scope_and_credit": "Labos Elemer submitted the sequence entry, and Yanev uses that sequence in the signed Formula comment proposing the recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product is one at the index one. For every squarefree input above one the radical is the input and the quotient is one.",
+      "clause": "radical-quotient",
+      "conclusion": "The natural quotient in the frozen recurrence is the positive integer obtained by removing one copy of each distinct prime divisor.",
+      "definitions": "The product is the greatest squarefree divisor, and the quotient by that product is the index transformation named A003557.",
+      "dependencies": "The linked A003557 definition specifies the largest squarefree divisor, and Mathlib expresses the radical and exact natural quotient.",
+      "hypotheses": "The radical divides each positive input exactly. For an input greater than one the radical contains a prime and is greater than one.",
+      "nonvacuity": "At the index twelve there are two distinct prime divisors. Their product is six, and the integer quotient is two.",
+      "quantifiers": "For each positive integer the product ranges over its distinct prime divisors, each occurring once in the product.",
+      "scope_and_credit": "The A003557 link inside Yanev’s Formula comment fixes the recurrence argument. Seal uses this same quotient in his proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index one has no prime divisors, and the A051903 offset begins at one. The value at zero lies outside the source sequence.",
+      "clause": "base-value",
+      "conclusion": "The first Lean conjunct asserts the zero base value that Yanev gives alongside the recurrence to define the sequence.",
+      "definitions": "The natural-valued maximum of the empty prime divisor set is zero, as stated in the frozen assumptions and in Seal’s proof.",
+      "dependencies": "The natural finite supremum supplies the empty maximum, and the OEIS offset locates the first sequence value.",
+      "hypotheses": "The base equality is a standalone conjunct. The recurrence has a separate lower bound of two on its input.",
+      "nonvacuity": "The index one belongs to the sequence and the empty prime divisor set directly determines the value asserted there.",
+      "quantifiers": "The base assertion concerns the single index one. The comparison sequence also has an initial value specified at one.",
+      "scope_and_credit": "Yanev explicitly specifies the base value in the Formula comment. Seal explains it using the empty product and maximum conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Squarefree inputs above one reduce to the index one. The base value supplies their reduced maximum, which is zero.",
+      "clause": "recurrence",
+      "conclusion": "The maximum exponent at the original index equals the maximum exponent at the reduced index plus one, with the increment outside the function.",
+      "definitions": "Both occurrences of the sequence use the same maximum exponent function. The inner index is the natural quotient by the radical.",
+      "dependencies": "The target uses Mathlib natural division and finite supremum. Seal’s argument relates the quotient exponents to the original exponents.",
+      "hypotheses": "An input above one has at least one prime divisor. Its radical divides it, so the quotient is an exact positive integer.",
+      "nonvacuity": "The recurrence has genuine inputs, including a prime and the square of that prime, giving reduced indices one and the prime respectively.",
+      "quantifiers": "The recurrence ranges over every natural index strictly greater than one, matching the positive sequence beyond its initial index.",
+      "scope_and_credit": "The equality is the recurrence proposed in the signed September 2, 2017 Formula comment. Seal proved the same equality on September 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one both sequences have the base value zero. Their recurrence uses positive quotients, leaving the comparison function free at zero.",
+      "clause": "determination",
+      "conclusion": "Under those hypotheses the comparison sequence agrees pointwise with the maximum exponent sequence throughout the positive indices.",
+      "definitions": "The comparison sequence takes nonnegative integer values and uses the same radical quotient transformation as the maximum exponent sequence.",
+      "dependencies": "The two preceding conjuncts provide existence. Each recurrence step gives a smaller positive quotient, as used in Seal’s iteration and the fixed Lean result.",
+      "hypotheses": "The comparison function must start at zero at the index one and satisfy its recurrence at every index greater than one.",
+      "nonvacuity": "The maximum exponent function furnishes a comparison function, since the first two conjuncts give its initial value and recurrence.",
+      "quantifiers": "Every natural-valued function on the naturals is considered, and agreement is required at each strictly positive index.",
+      "scope_and_credit": "Yanev’s source statement includes determination by the initial value and recurrence. Seal explains iteration to one, and Blueprint Theorem 1.2 formalizes agreement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f34e0bc7cd6276193fb32984a762ea7560be0eb31d2a16d1d5d716a630542303",
+  "repository": "lean4human/L4H-20261210-215932-8D8B-YanevMaxExponentRadicalRecurrence",
+  "reviewer_operation": "site-review-JpsJiIiqbHYeoaIbDF7M2dmaalfmfP_zfBiHdACMFMs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The snapshot identifies A051903 as the maximum prime exponent sequence and starts it at one. Yanev’s signed Formula comment gives the recurrence using the linked A003557 quotient and states that the recurrence and zero initial value determine the sequence. The target encodes the two definitions and all three obligations, including agreement of every eligible comparison sequence on positive indices. Seal’s signed proof accounts for the empty maximum, the one-step recurrence, and iteration to one. The separate congruence questions in Comments have distinct source statements and authorship.",
+  "source_digest": "fb52698ec28bf64631a08c31c3342a5206ed4e3ae4cd50ed62e71908facfbf4e",
+  "target_id": "proposition"
+}
